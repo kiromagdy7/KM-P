@@ -79,6 +79,8 @@ const en = {
   },
   home: {
     workTitle: "Selected work",
+    moreWorkTitle: "More projects",
+    moreWorkBody: "See every project, from client systems to websites, with real screenshots of each screen.",
     // Line above the featured project: what kind of project it is and its state.
     leadMeta: "{kind}, {status}",
     caseStudyLabel: "{title} case study",
@@ -281,6 +283,8 @@ const ar: Dictionary = {
   },
   home: {
     workTitle: "أعمال مختارة",
+    moreWorkTitle: "مشاريع أكثر",
+    moreWorkBody: "شاهد كل المشاريع، من أنظمة العملاء إلى المواقع، مع صور حقيقية لكل شاشة.",
     leadMeta: "{kind}، {status}",
     caseStudyLabel: "تفاصيل مشروع {title}",
     coverAlt: "لوحة التحكم في {title}",

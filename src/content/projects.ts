@@ -65,7 +65,7 @@ export const projects: Project[] = [
     "year": 2025,
     "summary": "ERP for jewelry shops: weight-based pricing, stock in grams across branches, supplier accounts in money and metal, Arabic invoices.",
     "intro": "A management system for jewelry shops and gold workshops that run more than one branch. It prices every piece from its weight and the current metal rate, tracks stock in grams across branches and safes, keeps each supplier account in both money and metal, and prints Arabic invoices and barcode labels. I designed, built and deployed it for a client, and it runs daily operations across their four branches.",
-    "technical": "An enterprise-grade ERP built with .NET 10 and ASP.NET Core MVC, purpose-built for jewelry manufacturers and precious metal retail chains. Features a DynamicExpresso runtime pricing formula engine, dual-currency supplier accounting (EGP + grams), multi-branch weight-based stock control, QuestPDF Arabic RTL invoice generation, custom RFC 6238 TOTP 2FA, and 130+ granular permissions.",
+    "technical": "An enterprise-grade ERP built with .NET 10 and ASP.NET Core MVC, purpose-built for jewelry manufacturers and precious metal retail chains. Features a DynamicExpresso runtime pricing formula engine, dual-currency supplier accounting (EGP + grams), multi-branch weight-based stock control, QuestPDF Arabic RTL invoice generation, custom RFC 6238 TOTP 2FA, and 130+ granular permissions. It is deployed to a Windows Server VPS on IIS through a GitHub Actions CI/CD pipeline, with timestamped backups and rollback on every release.",
     "note": "Built for a client under NDA, so the source code and the live system are private. The screenshots use demo data.",
     "facts": [
       { "value": "4", "label": "branches using it daily" },
@@ -86,7 +86,9 @@ export const projects: Project[] = [
       "SQL Server (66 DbSets)",
       "DynamicExpresso Formula Engine",
       "QuestPDF (Arabic RTL)",
-      "Custom TOTP 2FA"
+      "Custom TOTP 2FA",
+      "Windows Server VPS (IIS)",
+      "GitHub Actions CI/CD"
     ],
     "liveUrl": null,
     "highlightsHeading": "How it works",
@@ -1199,6 +1201,260 @@ export const projects: Project[] = [
     "os": null
   },
   {
+    "slug": "scoreever",
+    "title": "ScoreEver",
+    "tagline": "EST and Digital SAT practice platform",
+    "category": "Education and Test Prep",
+    "kind": "client",
+    "status": "Live",
+    "platform": "Web application",
+    "duration": "3 months",
+    "year": 2026,
+    "summary": "An online platform where students prepare for the EST and the Digital SAT with timed full-length exams, question banks and an estimated score, while teachers build the content and follow their students.",
+    "intro": "ScoreEver is a test-prep platform for students preparing for the EST and the Digital SAT. Students take full-length exams that are timed and split into modules like the real test, practice by topic in question banks, and after each exam get an estimated score with a breakdown of where they lost points. Skill levels, achievements and a daily streak keep them coming back. Teachers write exams and question banks and see how their students are doing, and the administrator runs the whole platform from one workspace. I built the whole system for the client, from the database to the interface.",
+    "technical": "An ASP.NET Core Web API on .NET 10 built as a modular monolith: separate modules for the core platform, exam attempts, credits and notifications, each with its own DbContext, database schema and migrations, talking only through shared contracts. SQL Server through EF Core 10 holds 50 tables. Scores are calculated on the server once, when an exam is submitted, and stored. E-mails go through Brevo as Hangfire background jobs with retries, and in-app notifications arrive live over SignalR. The front end is Next.js 16 / React 19 in TypeScript with Tailwind CSS 4, a TipTap rich-text editor, drag-and-drop ordering and image cropping, deployed to Cloudflare Workers, while the API runs on an Ubuntu server behind Nginx. The back end has 771 automated tests.",
+    "note": "Built for a client and live at scoreever.com. The dashboard screenshots come from a test copy with sample data.",
+    "facts": [
+      { "value": "57", "label": "pages" },
+      { "value": "162", "label": "API endpoints" },
+      { "value": "50", "label": "database tables" },
+      { "value": "771", "label": "automated tests" }
+    ],
+    "stack": [
+      "ASP.NET Core",
+      "Next.js",
+      "SQL Server",
+      "SignalR"
+    ],
+    "tech": [
+      "ASP.NET Core Web API (.NET 10)",
+      "C#",
+      "Entity Framework Core 10",
+      "SQL Server (4 module databases)",
+      "Next.js 16 (App Router)",
+      "React 19 & TypeScript",
+      "Tailwind CSS 4",
+      "TipTap rich-text editor",
+      "React Hook Form & Zod",
+      "SignalR",
+      "Hangfire",
+      "Brevo e-mail API",
+      "Google sign-in & Cloudflare Turnstile",
+      "Cloudflare Workers & R2",
+      "Ubuntu & Nginx",
+      "xUnit (771 tests)"
+    ],
+    "liveUrl": "https://scoreever.com",
+    "highlightsHeading": "What the platform does",
+    "highlights": [
+      {
+        "title": "Exams that feel like the real test",
+        "body": "Each exam is split into timed modules, with breaks between sections, the same way the EST and the Digital SAT run. During the exam the student can annotate the passage, open a built-in calculator, flag questions, cross out choices and jump to any question from a map. Answers save as they go, and when time runs out the module is submitted on its own."
+      },
+      {
+        "title": "An estimated score after every exam",
+        "body": "When an exam is submitted, the server works out an estimated score of 200 to 800 for each section and 400 to 1600 in total, with a score range, and a breakdown by domain such as Algebra or Standard English Conventions. The student can then go through every question with the right answer and its explanation."
+      },
+      {
+        "title": "Question banks for practice by topic",
+        "body": "Besides full exams, question banks let a student pick a topic and practice at their own pace, with no timer. They check an answer when they are ready and open the explanation whenever they want."
+      },
+      {
+        "title": "Skill levels, achievements and a streak",
+        "body": "Every exam question is linked to one to three skills. Each five different questions a student gets right in a skill raise its level, up to 10, and levels never go down. Achievements and a daily study streak reward students for coming back."
+      },
+      {
+        "title": "Tools for teachers",
+        "body": "Teachers create subjects, then exams or question banks inside them, arrange sections and modules, and write each question in a rich-text editor with images, choices, an explanation, a domain and skills. They can see which content needs attention, how each exam performs, every student's attempts, and which skills their students struggle with."
+      },
+      {
+        "title": "One workspace for the administrator",
+        "body": "The administrator manages every account, sends notifications to everyone or to one person, edits the skills list, sets credit prices, plans, credit packs and promo vouchers, and creates private exams for invited students only. The same workspace can be viewed as an administrator, a teacher or a student."
+      },
+      {
+        "title": "E-mails and live notifications",
+        "body": "Students get an e-mail with their result after each full exam, and can add a parent's e-mail to receive it too, after confirming it with a code. Every result e-mail has a one-click unsubscribe. In-app notifications appear instantly, without refreshing the page."
+      },
+      {
+        "title": "Sign-in and protection",
+        "body": "Students sign in with a password or with Google, including Google One Tap, and the sign-in and sign-up forms are protected by Cloudflare Turnstile against bots. Passwords are hashed with Argon2id, sessions use rotating refresh tokens in secure cookies and are checked against the database on every request, so a banned account is shut out at once. CSRF protection, a strict Content Security Policy and rate limits guard the rest."
+      }
+    ],
+    "specs": [
+      {
+        "title": "Back end",
+        "items": [
+          "ASP.NET Core on .NET 10",
+          "Modular monolith in 5 modules",
+          "37 controllers & 162 endpoints"
+        ]
+      },
+      {
+        "title": "Data",
+        "items": [
+          "SQL Server with EF Core 10",
+          "50 tables in 4 schemas",
+          "Scores calculated and stored at submission"
+        ]
+      },
+      {
+        "title": "Front end",
+        "items": [
+          "Next.js 16, React 19 & TypeScript",
+          "57 pages for 3 roles",
+          "Front end on Cloudflare, API on Ubuntu & Nginx"
+        ]
+      },
+      {
+        "title": "Reliability",
+        "items": [
+          "771 automated tests",
+          "Background e-mail jobs with retries",
+          "Live notifications over SignalR"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "landing",
+        "label": "Public site"
+      },
+      {
+        "id": "exam",
+        "label": "Exams and practice"
+      },
+      {
+        "id": "manage",
+        "label": "Teaching and administration"
+      },
+      {
+        "id": "mobile",
+        "label": "On a phone"
+      }
+    ],
+    "shots": [
+      {
+        "file": "home",
+        "title": "Home Page",
+        "group": "landing",
+        "alt": "ScoreEver home page with an exam preview card and a 1600 score"
+      },
+      {
+        "file": "features",
+        "title": "Features",
+        "group": "landing",
+        "alt": "ScoreEver features: pinpoint weaknesses, understand the why, validate improvement"
+      },
+      {
+        "file": "exam",
+        "title": "Exam with Calculator",
+        "group": "exam",
+        "alt": "ScoreEver timed exam module with the built-in calculator open"
+      },
+      {
+        "file": "exam-break",
+        "title": "Break Between Sections",
+        "group": "exam",
+        "alt": "ScoreEver break screen after the English section, before the Math module"
+      },
+      {
+        "file": "score",
+        "title": "Estimated Score",
+        "group": "exam",
+        "alt": "ScoreEver result page with an estimated total score of 1,540 and English and Math section scores"
+      },
+      {
+        "file": "score-domains",
+        "title": "Score by Domain",
+        "group": "exam",
+        "alt": "ScoreEver score breakdown by domain and the skills earned from the exam"
+      },
+      {
+        "file": "answer-review",
+        "title": "Answer Review",
+        "group": "exam",
+        "alt": "ScoreEver answer review with the passage, the correct answer and its explanation"
+      },
+      {
+        "file": "question-bank",
+        "title": "Question Bank",
+        "group": "exam",
+        "alt": "ScoreEver question bank with topics to practice"
+      },
+      {
+        "file": "achievements",
+        "title": "Achievements & Streak",
+        "group": "exam",
+        "alt": "ScoreEver achievements and study streak"
+      },
+      {
+        "file": "workspace",
+        "title": "Admin Workspace",
+        "group": "manage",
+        "alt": "ScoreEver administrator workspace with pricing and platform tools"
+      },
+      {
+        "file": "question-editor",
+        "title": "Question Editor",
+        "group": "manage",
+        "alt": "ScoreEver question editor with the question map and domain choice"
+      },
+      {
+        "file": "skills",
+        "title": "Skills",
+        "group": "manage",
+        "alt": "ScoreEver skills list for English and Math"
+      },
+      {
+        "file": "credit-pricing",
+        "title": "Credit Pricing",
+        "group": "manage",
+        "alt": "ScoreEver credit pricing for exams and question banks with price history"
+      },
+      {
+        "file": "mobile-home",
+        "title": "Phone: Home",
+        "group": "mobile",
+        "alt": "ScoreEver home page on a phone"
+      },
+      {
+        "file": "mobile-exam",
+        "title": "Phone: Exam",
+        "group": "mobile",
+        "alt": "ScoreEver exam module on a phone"
+      },
+      {
+        "file": "mobile-score",
+        "title": "Phone: Score",
+        "group": "mobile",
+        "alt": "ScoreEver estimated score on a phone"
+      },
+      {
+        "file": "mobile-streak",
+        "title": "Phone: Streak",
+        "group": "mobile",
+        "alt": "ScoreEver study streak and achievements on a phone"
+      }
+    ],
+    "cover": "home",
+    "coverPosition": "center",
+    "seoDescription": "ScoreEver is an EST and Digital SAT practice platform built by Kirollos Magdy: timed exams, question banks, estimated scores and teacher tools, with ASP.NET Core, Next.js and SQL Server.",
+    "keywords": [
+      "ScoreEver",
+      "EST practice platform",
+      "Digital SAT practice",
+      "online exam platform",
+      "e-learning platform development",
+      "ASP.NET Core",
+      "Next.js",
+      "Kirollos Magdy"
+    ],
+    "created": "2026-11-30",
+    "schemaType": "SoftwareApplication",
+    "appCategory": "EducationalApplication",
+    "os": "Web Browser"
+  },
+  {
     "slug": "wistore",
     "title": "Wistore",
     "tagline": "Online store builder for local brands",
@@ -1595,6 +1851,201 @@ export const projects: Project[] = [
     "schemaType": "SoftwareApplication",
     "appCategory": "BusinessApplication",
     "os": "Web Browser"
+  },
+  {
+    "slug": "sunray-cafe",
+    "title": "Sunray Cafe",
+    "tagline": "Cold brew café website",
+    "category": "Café and Cold Drinks",
+    "kind": "personal",
+    "status": "Live",
+    "platform": "Website",
+    "duration": "2 weeks",
+    "year": 2026,
+    "summary": "A bright one-page website for a cold brew café, with floating drinks, cans that reveal themselves, and an illustrated map of the café's branches.",
+    "intro": "A website for a café that sells cold brew, matcha and fruit refreshers, in cups and in its own branded cans. The design is sunny and playful: a sky-blue hero with drifting clouds, dark and cream sections with rounded corners, and drink photos that carry the brand. Visitors see the signature drinks, read the café's story, learn why its drinks are different, and pick the nearest branch on a map to see its address and hours. It suits a café, a juice bar, a dessert shop or any drinks brand that wants its products to look as good online as they do on the counter.",
+    "technical": "A Next.js 16 / React 19 site in TypeScript, styled with Tailwind CSS 4 and animated with Framer Motion. The hero cups spring into place and then float gently, while clouds built from soft shapes drift behind them. Each drink card shows a large close-up of the can that shrinks to reveal the full can on hover, or when the card scrolls into view on touch screens, which have no hover. The story image moves and turns slightly with scrolling, and its figures count up. The branch map is drawn in SVG, with streets, a river and parks, and it glides to the selected branch while the branch details switch with an animation. Deployed to Cloudflare Workers.",
+    "note": "Sunray is a concept café I made to show this kind of website. Its branches, addresses, hours and figures are sample content.",
+    "facts": [],
+    "stack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion"
+    ],
+    "tech": [
+      "Next.js 16",
+      "React 19 & TypeScript",
+      "Tailwind CSS 4",
+      "Framer Motion",
+      "SVG illustration",
+      "Cloudflare Workers"
+    ],
+    "liveUrl": "https://sunray-cafe.kiromagdy123.workers.dev",
+    "highlightsHeading": "Made to feel like a sunny day",
+    "highlights": [
+      {
+        "title": "A hero that floats",
+        "body": "Two branded cups spring onto the screen and keep floating gently over a blue sky, with soft clouds drifting behind them and the brand's words passing in large type."
+      },
+      {
+        "title": "Cans that reveal themselves",
+        "body": "Each signature drink opens on a close-up of its can. With a mouse, hovering the card pulls back to show the whole can with its label; on a phone, the same happens by itself as the card scrolls into view."
+      },
+      {
+        "title": "A story that moves with the page",
+        "body": "The story image drifts and tilts slightly as the visitor scrolls, and the three figures beside it count up the first time they appear."
+      },
+      {
+        "title": "A map drawn for the brand",
+        "body": "Instead of an embedded map, the branches sit on an illustrated city map in the café's own colors. Choosing a branch glides the map to its pin and shows its address, opening hours and a directions button."
+      },
+      {
+        "title": "Photos that sell the drinks",
+        "body": "Every section is built around drink photos in the café's cups and cans, with a soft colored glow behind each one, so the products stay the focus from the first screen to the last."
+      },
+      {
+        "title": "Comfortable on a phone",
+        "body": "The layout is planned for small screens first, and the menu opens into a full-screen panel with large, easy-to-tap links."
+      }
+    ],
+    "specs": [
+      {
+        "title": "Application",
+        "items": [
+          "Next.js 16 & React 19",
+          "TypeScript",
+          "Deployed on Cloudflare Workers"
+        ]
+      },
+      {
+        "title": "Interface",
+        "items": [
+          "Tailwind CSS 4 styling",
+          "Illustrated SVG branch map",
+          "Responsive layouts for every screen size"
+        ]
+      },
+      {
+        "title": "Motion",
+        "items": [
+          "Spring entrances and floating drinks",
+          "Scroll-linked parallax & count-up figures",
+          "Animated map and branch switching"
+        ]
+      },
+      {
+        "title": "Care",
+        "items": [
+          "Hover effects adapted for touch screens",
+          "Reduced-motion support",
+          "Large tap targets on phones"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "landing",
+        "label": "Landing and story"
+      },
+      {
+        "id": "menu",
+        "label": "Drinks"
+      },
+      {
+        "id": "visit",
+        "label": "Branches and footer"
+      },
+      {
+        "id": "mobile",
+        "label": "On a phone"
+      }
+    ],
+    "shots": [
+      {
+        "file": "hero",
+        "title": "Hero",
+        "group": "landing",
+        "alt": "Sunray Cafe hero with two iced coffees floating over a blue sky"
+      },
+      {
+        "file": "story",
+        "title": "Our Story",
+        "group": "landing",
+        "alt": "Sunray Cafe story section with a drink photo and three figures"
+      },
+      {
+        "file": "sourcing",
+        "title": "Why Sunray",
+        "group": "landing",
+        "alt": "Sunray Cafe feature cards with signature cans and the café interior"
+      },
+      {
+        "file": "menu",
+        "title": "Signature Drinks",
+        "group": "menu",
+        "alt": "Sunray Cafe signature drinks with close-ups of the cans"
+      },
+      {
+        "file": "menu-reveal",
+        "title": "Drink Cards: Full Can",
+        "group": "menu",
+        "alt": "Sunray Cafe drink cards showing the whole can after the reveal"
+      },
+      {
+        "file": "menu-cards",
+        "title": "More Drinks",
+        "group": "menu",
+        "alt": "Sunray Cafe blueberry latte and dark mocha cards"
+      },
+      {
+        "file": "visit",
+        "title": "Branches & Map",
+        "group": "visit",
+        "alt": "Sunray Cafe branch list beside an illustrated city map"
+      },
+      {
+        "file": "footer",
+        "title": "Footer",
+        "group": "visit",
+        "alt": "Sunray Cafe footer with links and the brand line"
+      },
+      {
+        "file": "mobile-hero",
+        "title": "Phone: Hero",
+        "group": "mobile",
+        "alt": "Sunray Cafe hero on a phone"
+      },
+      {
+        "file": "mobile-visit",
+        "title": "Phone: Branches",
+        "group": "mobile",
+        "alt": "Sunray Cafe branches and map on a phone"
+      },
+      {
+        "file": "mobile-menu",
+        "title": "Phone: Menu",
+        "group": "mobile",
+        "alt": "Sunray Cafe menu opened on a phone"
+      }
+    ],
+    "cover": "hero",
+    "coverPosition": "center",
+    "seoDescription": "Sunray Cafe is a cold brew café website by Kirollos Magdy, with floating drinks, can reveal cards and an illustrated branch map, built with Next.js, Tailwind CSS and Framer Motion.",
+    "keywords": [
+      "Sunray Cafe",
+      "café website",
+      "coffee shop website",
+      "cold brew website",
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Kirollos Magdy"
+    ],
+    "created": "2026-12-04",
+    "schemaType": "CreativeWork",
+    "appCategory": null,
+    "os": null
   },
   {
     "slug": "atrio-studio",

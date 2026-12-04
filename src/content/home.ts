@@ -10,12 +10,13 @@ export interface HomeContent {
 
 // Tool names stay in English in both languages; only the group names are translated.
 const stackItems = {
-  backend: ["C#", "ASP.NET Core", "Web API", "MVC", "Entity Framework Core", "LINQ", "SignalR", "JWT authentication", "Clean Architecture"],
-  frontend: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "Bootstrap"],
+  backend: ["C#", "ASP.NET Core", "Web API", "MVC", "Entity Framework Core", "LINQ", "SignalR", "JWT authentication", "Clean Architecture", "Modular Monolith", "FluentValidation", "Hangfire"],
+  frontend: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "Bootstrap", "React Hook Form", "Zod", "Zustand"],
   desktop: [".NET MAUI", "Blazor Hybrid", "WPF"],
   data: ["SQL Server", "SQLite", "Stored procedures", "Query optimization"],
-  deployment: ["Windows VPS", "IIS", "Docker", "Cloudflare", "Azure", "AWS", "SSL setup"],
-  tools: ["Git and GitHub", "Visual Studio", "Postman", "Swagger", "SSMS", "Figma"],
+  deployment: ["Windows VPS", "IIS", "Linux (Ubuntu)", "Nginx", "Cloudflare", "GitHub Actions (CI/CD)", "SSL setup"],
+  security: ["JWT and refresh token rotation", "Google OAuth 2.0", "TOTP two-factor authentication", "Argon2id and PBKDF2 password hashing", "CSRF protection", "Rate limiting", "Content Security Policy", "OWASP Top 10"],
+  tools: ["Git and GitHub", "Visual Studio", "Postman", "Swagger", "SSMS", "Figma", "Brevo", "QuestPDF", "Google Search Console"],
 };
 
 const en: HomeContent = {
@@ -50,6 +51,7 @@ const en: HomeContent = {
     { area: "Desktop", items: stackItems.desktop },
     { area: "Data", items: stackItems.data },
     { area: "Deployment", items: stackItems.deployment },
+    { area: "Security", items: stackItems.security },
     { area: "Tools", items: stackItems.tools },
   ],
   faqs: [
@@ -123,6 +125,7 @@ const ar: HomeContent = {
     { area: "الديسكتوب", items: stackItems.desktop },
     { area: "قواعد البيانات", items: stackItems.data },
     { area: "التشغيل", items: stackItems.deployment },
+    { area: "الحماية", items: stackItems.security },
     { area: "الأدوات", items: stackItems.tools },
   ],
   faqs: [

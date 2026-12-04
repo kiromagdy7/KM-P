@@ -196,6 +196,23 @@ export function HomeView({ locale }: { locale: Locale }) {
               </StaggerItem>
             ))}
           </Stagger>
+
+          {/* A large, clear way on to the full list after the selected projects. */}
+          <Reveal className="mt-16 lg:mt-20">
+            <Link
+              href={localePath(locale, "/work")}
+              className="group flex flex-col gap-6 rounded-lg border border-line bg-wash p-7 transition-colors duration-300 hover:border-ink sm:flex-row sm:items-center sm:justify-between sm:gap-10 sm:p-10"
+            >
+              <div>
+                <p className="text-heading font-semibold">{t.home.moreWorkTitle}</p>
+                <p className="mt-2 max-w-xl leading-relaxed text-muted">{t.home.moreWorkBody}</p>
+              </div>
+              <span className={buttonClass("primary", "md", "h-12 shrink-0 px-6 text-base group-hover:bg-accent-solid group-hover:text-white")}>
+                {fill(t.actions.allProjectsCount, { count: projects.length })}
+                <ArrowRight className={arrowClass} aria-hidden />
+              </span>
+            </Link>
+          </Reveal>
         </div>
       </section>
 

@@ -24,7 +24,7 @@ export interface Review {
 /** The Google Business Profile. Update `count` when new reviews appear there. */
 export const googleReviews = {
   rating: 5,
-  count: 20,
+  count: 21,
   // Opens the reviews list of the profile directly (Place ID of "Kirollos Magdy").
   url: "https://search.google.com/local/reviews?placeid=ChIJoapXy69K9mYRO5IkMvcY8Gc",
 };
@@ -82,8 +82,8 @@ Many thanks and appreciation to you.`,
   {
     id: "david-fouad",
     name: { en: "David Fouad", ar: "ديفيد فؤاد" },
-    context: { en: "Client", ar: "عميل" },
-    project: null,
+    context: { en: "Client, ScoreEver", ar: "عميل، منصة سكور إيفر" },
+    project: "scoreever",
     lang: "en",
     text: "I highly recommend him. He is very professional and competent. He delivered everything within the timeframe we discussed at the beginning of the agreement. He is also very flexible when it comes to changes I asked for. It was an amazing experience working with him.",
     translation:
