@@ -41,6 +41,7 @@ export function Section({
   title,
   lede,
   aside,
+  compact = false,
   children,
   className,
 }: {
@@ -49,12 +50,14 @@ export function Section({
   lede?: string;
   /** Optional link or note shown under the heading */
   aside?: ReactNode;
+  /** Less space above and below, for short sections */
+  compact?: boolean;
   children: ReactNode;
   className?: string;
 }) {
   const headingId = id ? `${id}-heading` : undefined;
   return (
-    <section id={id} aria-labelledby={headingId} className={cn("border-t border-line py-20 lg:py-28", className)}>
+    <section id={id} aria-labelledby={headingId} className={cn("border-t border-line", compact ? "py-14 lg:py-20" : "py-20 lg:py-28", className)}>
       <div className="container-site grid gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16">
         <Reveal as="header" className="lg:sticky lg:top-28 lg:self-start">
           <h2 id={headingId} className="text-heading font-semibold">

@@ -1,6 +1,8 @@
 import { SiteLink as Link } from "@/components/site-link";
+import { googleReviews } from "@/content/reviews";
 import { getServices } from "@/content/services";
 import { site, whatsappUrl } from "@/content/site";
+import { getSolutions } from "@/content/solutions";
 import { getProjects } from "@/content/work";
 import { localeInfo, localePath, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -14,13 +16,25 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 
   return (
     <footer className="border-t border-line bg-wash">
-      <div className="container-site grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="container-site grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.4fr_1fr_1.1fr_1fr_1fr]">
         <div>
           <Link href={localePath(locale, "/")} className="text-xl font-semibold tracking-[-0.03em]">
             {t.site.name}
             <span className="text-accent">.</span>
           </Link>
           <p className="mt-4 max-w-[36ch] text-[0.9375rem] leading-relaxed text-muted">{t.site.footerBlurb}</p>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[0.9375rem]">
+            <li>
+              <Link href={localePath(locale, "/about")} className={linkClass}>
+                {t.nav.about}
+              </Link>
+            </li>
+            <li>
+              <Link href={localePath(locale, "/articles")} className={linkClass}>
+                {t.nav.articles}
+              </Link>
+            </li>
+          </ul>
         </div>
 
         <nav aria-label={t.footer.services}>
@@ -30,6 +44,19 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <li key={service.slug}>
                 <Link href={localePath(locale, `/services/${service.slug}`)} className={linkClass}>
                   {service.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label={t.footer.solutions}>
+          <h2 className="text-sm font-semibold">{t.footer.solutions}</h2>
+          <ul className="mt-4 space-y-1.5 text-[0.9375rem]">
+            {getSolutions(locale).map((solution) => (
+              <li key={solution.slug}>
+                <Link href={localePath(locale, `/solutions/${solution.slug}`)} className={linkClass}>
+                  {solution.name}
                 </Link>
               </li>
             ))}
@@ -85,12 +112,18 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 GitHub
               </a>
             </li>
+            <li>
+              <a href={googleReviews.profileUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                {t.footer.google}
+              </a>
+            </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-line">
-        <div className="container-site flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        {/* The extra room at the end keeps the last link clear of the floating WhatsApp button until the page is wide enough. */}
+        <div className="container-site flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:max-[86rem]:pe-24">
           <p>
             © {year} {t.site.name}
           </p>

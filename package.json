@@ -9,7 +9,8 @@
     "deploy": "npm run build && wrangler deploy",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "share-images": "node scripts/share-images.mjs"
   },
   "dependencies": {
     "geist": "^1.9.2",

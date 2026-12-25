@@ -2,22 +2,25 @@ import type { Metadata } from "next";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { ContactSection } from "@/components/contact-section";
 import { FaqList } from "@/components/faq-list";
+import { WhatsAppIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { ProjectCard } from "@/components/project-card";
 import { GoogleRating, ReviewCard } from "@/components/reviews";
 import { SiteImage } from "@/components/site-image";
 import { SiteLink as Link } from "@/components/site-link";
+import { SolutionLinks } from "@/components/solution-links";
 import { buttonClass, Section } from "@/components/ui";
 import { getHome } from "@/content/home";
 import { reviews } from "@/content/reviews";
 import { getServices } from "@/content/services";
-import { site } from "@/content/site";
+import { whatsappUrl } from "@/content/site";
+import { getSolutions } from "@/content/solutions";
 import { featuredSlugs, getProject, getProjects } from "@/content/work";
 import { fill, localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { shotPath } from "@/lib/images";
-import { businessJsonLd, faqJsonLd, pageMetadata, personJsonLd, profilePageJsonLd, websiteJsonLd } from "@/lib/seo";
+import { businessJsonLd, faqJsonLd, pageMetadata, personJsonLd, websiteJsonLd } from "@/lib/seo";
 
 export function homeMetadata(locale: Locale): Metadata {
   const t = getDictionary(locale);
@@ -48,7 +51,7 @@ const arrowClass = "size-4 transition-transform duration-300 group-hover:transla
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
-  const { process, credentials, stack, faqs } = getHome(locale);
+  const { process, faqs } = getHome(locale);
   const services = getServices(locale);
   const projects = getProjects(locale);
   const featured = featuredSlugs.flatMap((slug) => getProject(locale, slug) ?? []);
@@ -62,14 +65,13 @@ export function HomeView({ locale }: { locale: Locale }) {
           personJsonLd(locale),
           websiteJsonLd(),
           businessJsonLd(locale, services),
-          profilePageJsonLd(locale),
           faqJsonLd(locale, faqs),
         ]}
       />
 
       {/* Hero: fills the screen below the header, so the next section starts on the first scroll. */}
       <section aria-labelledby="hero-heading" className="relative">
-        <div className="container-site grid min-h-[calc(100svh-4.0625rem)] items-center gap-12 py-12 md:grid-cols-[minmax(0,7fr)_minmax(0,4.6fr)] md:gap-10 lg:py-16">
+        <div className="container-site grid min-h-[calc(100svh-4.0625rem)] items-center gap-12 py-12 md:grid-cols-[minmax(0,7fr)_minmax(0,4.6fr)] md:gap-10 lg:py-6">
           <div>
             <p className="animate-rise text-center text-[0.9375rem] text-muted md:text-start">{t.hero.kicker}</p>
             <h1
@@ -95,10 +97,11 @@ export function HomeView({ locale }: { locale: Locale }) {
               {t.hero.lead}
             </p>
             <p className="mt-5 max-w-[52ch] animate-rise leading-relaxed text-muted [animation-delay:400ms]">{t.hero.body}</p>
-            <div className="mt-9 flex animate-rise flex-wrap gap-3 [animation-delay:480ms]">
-              <Link href={localePath(locale, "/contact")} className={buttonClass("primary")}>
-                {t.actions.startProject}
-              </Link>
+            <div className="mt-9 flex animate-rise flex-wrap gap-3 [animation-delay:480ms] lg:mt-7">
+              <a href={whatsappUrl(t.site.whatsappMessage)} target="_blank" rel="noopener noreferrer" className={buttonClass("primary")}>
+                <WhatsAppIcon className="size-4" />
+                {t.actions.chatOnWhatsapp}
+              </a>
               <Link href={localePath(locale, "/work")} className={buttonClass("secondary")}>
                 {t.actions.seeWork}
               </Link>
@@ -129,13 +132,28 @@ export function HomeView({ locale }: { locale: Locale }) {
 
         {/* Scroll cue. Hidden on small or short screens, where the hero already runs past the fold. */}
         <a
-          href="#work"
+          href="#business"
           aria-label={t.hero.scrollCue}
           className="press absolute bottom-6 left-1/2 hidden size-10 -translate-x-1/2 animate-rise place-items-center rounded-full border border-line text-muted [animation-delay:900ms] hover:border-ink hover:text-ink lg:grid [@media(max-height:46rem)]:hidden"
         >
           <ArrowDown className="size-4 animate-nudge" aria-hidden />
         </a>
       </section>
+
+      {/* By business: a shop owner finds the page written for them before anything else. */}
+      <Section
+        id="business"
+        title={t.home.businessTitle}
+        lede={t.home.businessLede}
+        aside={
+          <Link href={localePath(locale, "/solutions")} className="link-underline text-[0.9375rem]">
+            {t.solutions.all}
+          </Link>
+        }
+        compact
+      >
+        <SolutionLinks locale={locale} solutions={getSolutions(locale)} withTagline />
+      </Section>
 
       {/* Selected work */}
       <section id="work" aria-labelledby="work-heading" className="border-t border-line py-20 lg:py-28">
@@ -269,47 +287,15 @@ export function HomeView({ locale }: { locale: Locale }) {
         </Stagger>
       </Section>
 
-      {/* About */}
+      {/* About, in short. The full page has the certificates and tools. */}
       <Section id="about" title={t.home.aboutTitle}>
-        <Reveal className="max-w-[62ch] space-y-5 text-lead">
-          <p>{t.home.aboutLead}</p>
-          <p className="text-muted">{t.home.aboutBody}</p>
+        <Reveal className="max-w-[62ch]">
+          <p className="text-lead">{t.home.aboutLead}</p>
+          <Link href={localePath(locale, "/about")} className={buttonClass("secondary", "md", "group mt-8")}>
+            {t.home.aboutMore}
+            <ArrowRight className={arrowClass} aria-hidden />
+          </Link>
         </Reveal>
-
-        <div className="mt-16 grid gap-14 lg:grid-cols-2 lg:gap-12">
-          <Reveal>
-            <h3 className="text-xl font-semibold tracking-[-0.02em]">{t.home.certificates}</h3>
-            <ul className="mt-5 border-t border-line">
-              {credentials.map((credential) => (
-                <li key={credential.title} className="flex items-baseline justify-between gap-6 border-b border-line py-4">
-                  <div>
-                    <p className="font-medium">{credential.title}</p>
-                    <p className="mt-1 text-sm text-muted">{credential.issuer}</p>
-                  </div>
-                  <span className="font-mono text-sm text-muted tabular-nums">{credential.year}</span>
-                </li>
-              ))}
-            </ul>
-            <a href={site.cv} download className="link-underline mt-6 inline-block text-[0.9375rem]">
-              {t.actions.downloadMyCv}
-            </a>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <h3 className="text-xl font-semibold tracking-[-0.02em]">{t.home.tools}</h3>
-            <dl className="mt-5 border-t border-line">
-              {stack.map((group) => (
-                <div key={group.area} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
-                  <dt className="text-sm text-muted sm:pt-0.5">{group.area}</dt>
-                  {/* Tool names are English; keep them reading left to right on the Arabic page. */}
-                  <dd dir="ltr" className="leading-relaxed rtl:text-right">
-                    {group.items.join(", ")}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
       </Section>
 
       {/* FAQ */}

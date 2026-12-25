@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
+import { articleSlugs } from "@/content/articles";
 import { serviceSlugs } from "@/content/services";
 import { absoluteUrl } from "@/content/site";
+import { solutionSlugs } from "@/content/solutions";
 import { pageUpdated } from "@/content/updated";
 import { projectSlugs } from "@/content/work";
 import { locales } from "@/i18n/config";
@@ -17,6 +19,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projectSlugs.map((slug) => `/work/${slug}`),
     "/services",
     ...serviceSlugs.map((slug) => `/services/${slug}`),
+    "/solutions",
+    ...solutionSlugs.map((slug) => `/solutions/${slug}`),
+    "/articles",
+    ...articleSlugs.map((slug) => `/articles/${slug}`),
+    "/about",
     "/contact",
   ];
 

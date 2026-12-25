@@ -11,6 +11,24 @@ This is his personal site, kiromagdy.com. It describes the services he offers, s
 - [Desktop software](https://kiromagdy.com/services/desktop-software): Windows programs that work offline and connect to thermal printers and barcode scanners
 - [All services](https://kiromagdy.com/services): Overview and how a project runs
 
+## Solutions by type of business
+
+- [Gold and jewelry shops](https://kiromagdy.com/solutions/gold-shops): Ready management system, in daily use at a client's four branches. Pricing by karat, weight and workmanship, stock in grams, supplier accounts in money and gold, barcode stock counts
+- [PlayStation centers](https://kiromagdy.com/solutions/playstation-centers): KMZ Hub, ready Windows software in daily use at two centers. Single and multiplayer time billing, cafeteria sales, customer balances, shift closing with a cash count, works offline
+- [Company websites](https://kiromagdy.com/solutions/business-websites): Profile websites for companies in Arabic and English, with domain and hosting set up
+- [Clinics and doctors](https://kiromagdy.com/solutions/clinic-websites): Clinic websites with clear specialties, a short consultation request, map and hours. Live example in Dokki
+- [Cafés and restaurants](https://kiromagdy.com/solutions/cafe-websites): Websites with an online menu that opens from a link or QR code. Live example in Alexandria
+- [Exam and learning platforms](https://kiromagdy.com/solutions/exam-platforms): Timed exams graded automatically, question banks and student progress for teachers and tutoring centers
+- [All solutions](https://kiromagdy.com/solutions): Overview, ready systems first
+
+## Articles for shop owners
+
+- [Why does the cash drawer come up short at the end of a shift?](https://kiromagdy.com/articles/short-cash-drawer): Four causes in which nobody took anything, a worked example of expected cash, and rules for shops that work on paper
+- [Moving a gold shop from paper and Excel to a system](https://kiromagdy.com/articles/gold-shop-from-excel-to-system): Which lists to prepare, why to start from a count at the scale, and how to settle the pricing formula
+- [Ready-made software or a custom system?](https://kiromagdy.com/articles/ready-made-or-custom-software): A five-transaction test to run on any software before paying for it
+- [What decides how long a system takes and what it costs?](https://kiromagdy.com/articles/system-time-and-cost): Build times of four real projects, what adds time and what reduces it, and what to write down before asking for an offer
+- [All articles](https://kiromagdy.com/articles): Overview
+
 ## Projects
 
 - [Jewelry System](https://kiromagdy.com/work/jewelry-system): ERP for jewelry shops, in production for a client across four branches. Weight-based formula pricing, stock in grams across branches, supplier accounts in money and metal, Arabic invoices. ASP.NET Core (.NET 10), SQL Server
@@ -34,14 +52,19 @@ This is his personal site, kiromagdy.com. It describes the services he offers, s
 
 - [الصفحة الرئيسية](https://kiromagdy.com/ar): كيرلس مجدي، مطوّر مواقع وبرامج ديسكتوب وأنظمة POS و ERP في الإسكندرية، مصر
 - [الخدمات](https://kiromagdy.com/ar/services): أنظمة نقاط البيع و ERP، المواقع وتطبيقات الويب، برامج ويندوز للديسكتوب
+- [الحلول حسب نوع النشاط](https://kiromagdy.com/ar/solutions): برنامج محلات الذهب، برنامج محلات البلايستيشن، مواقع تعريفية للشركات والعيادات والكافيهات، منصات امتحانات
+- [المقالات](https://kiromagdy.com/ar/articles): أسباب عجز الدرج، ونقل محل الذهب من Excel إلى نظام، والاختيار بين الجاهز والمخصوص، وما يحدد مدة النظام وتكلفته
 - [الأعمال](https://kiromagdy.com/ar/work): كل المشاريع مع صور حقيقية لكل شاشة
+- [نبذة عني](https://kiromagdy.com/ar/about): من هو كيرلس مجدي، وأعماله التي تُستخدم اليوم، وشهاداته وأدواته
 - [تواصل](https://kiromagdy.com/ar/contact): نموذج المراسلة وكل طرق التواصل
 
-## Contact
+## About and contact
 
+- [About](https://kiromagdy.com/about): Who he is, the systems of his in daily use, certificates and tools
 - [Contact page](https://kiromagdy.com/contact): Message form and all channels
 - Email: contact@kiromagdy.com
 - Phone and WhatsApp: +20 109 203 5237
 - [LinkedIn](https://www.linkedin.com/in/kirollosmagdy7/)
 - [GitHub](https://github.com/kiromagdy7)
+- [Google Business Profile, with client reviews](https://www.google.com/maps?cid=7489513630294381115)
 - [CV (PDF)](https://kiromagdy.com/cv/Kirollos-Magdy-CV.pdf)

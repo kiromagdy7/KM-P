@@ -7,6 +7,8 @@ import { cn } from "@/components/ui";
 export interface NavItem {
   href: string;
   label: string;
+  /** Shown in the bar only where there is room for it. The phone menu always lists it. */
+  wideOnly?: boolean;
 }
 
 function isCurrent(pathname: string, href: string) {
@@ -22,7 +24,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
       {items.map((item) => {
         const current = isCurrent(pathname, item.href);
         return (
-          <li key={item.href}>
+          <li key={item.href} className={item.wideOnly ? "max-lg:hidden" : undefined}>
             <Link
               href={item.href}
               aria-current={current ? "page" : undefined}

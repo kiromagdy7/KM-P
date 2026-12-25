@@ -1,5 +1,6 @@
 // Project data. Screenshots live in public/images/work/<slug>/<file>.webp.
-// After adding or replacing a screenshot, run `npm run images`.
+// After adding or replacing a screenshot, run `npm run images`; after adding a
+// project or changing its title or cover, run `npm run share-images` too.
 
 export type ProjectKind = "client" | "product" | "personal";
 
@@ -40,7 +41,7 @@ export interface Project {
   specs: { title: string; items: string[] }[];
   groups: { id: string; label: string }[];
   shots: Shot[];
-  /** `file` of the shot used as the cover; keep in sync with covers.json */
+  /** `file` of the shot used as the cover, also shown on the share image */
   cover: string;
   /** Which edge to keep when a screenshot is cropped to fit a card: "left" suits apps with a sidebar, "center" suits websites */
   coverPosition: "left" | "center";
@@ -61,7 +62,7 @@ export const projects: Project[] = [
     "kind": "client",
     "status": "In production",
     "platform": "Web application",
-    "duration": "Over a year",
+    "duration": "7 months",
     "year": 2025,
     "summary": "ERP for jewelry shops: weight-based pricing, stock in grams across branches, supplier accounts in money and metal, Arabic invoices.",
     "intro": "A management system for jewelry shops and gold workshops that run more than one branch. It prices every piece from its weight and the current metal rate, tracks stock in grams across branches and safes, keeps each supplier account in both money and metal, and prints Arabic invoices and barcode labels. I designed, built and deployed it for a client, and it runs daily operations across their four branches.",
@@ -568,7 +569,7 @@ export const projects: Project[] = [
     "year": 2025,
     "summary": "Desktop software that runs a PlayStation center: room timers, cafeteria sales, thermal receipts and shift cash counts, fully offline.",
     "intro": "A Windows desktop program that runs a PlayStation center from one screen. Staff start and stop room timers at different hourly rates, add drinks and snacks to the same bill, print thermal receipts, and close each shift with a cash count. Everything is stored on the machine itself, so the center keeps working when the internet goes down.",
-    "technical": "An offline-first Windows desktop platform (.NET 10 MAUI Blazor Hybrid) purpose-built for PlayStation gaming centers and cafes. Operates with local SQLite storage across 16 DbSets, concurrent multi-rate session stopwatches with quarter-hour rounding algorithms, cafeteria POS with live inventory tracking, shift drawer audit controls, direct receipt printing via dedicated STA threads, and PBKDF2 password security.",
+    "technical": "An offline-first Windows desktop platform (.NET 10 MAUI Blazor Hybrid) purpose-built for PlayStation gaming centers and cafes. Operates with local SQLite storage across 16 DbSets, concurrent multi-rate session stopwatches with quarter-hour rounding algorithms, cafeteria POS with customer pay-later balances, shift drawer audit controls, direct receipt printing via dedicated STA threads, and PBKDF2 password security.",
     "note": "KMZ Hub is my own product, in daily use at two PlayStation centers. The source code is private.",
     "facts": [
       { "value": "2", "label": "centers using it" },
@@ -603,11 +604,11 @@ export const projects: Project[] = [
       },
       {
         "title": "Offline-First Local SQLite Architecture (16 DbSets)",
-        "body": "Self-contained local desktop data layer stored at %LocalAppData%\\KMZ_Hub_app.db. Managed by Entity Framework Core 10.0.3 across 16 relational DbSets, coupled with an automated DatabaseInitializerService that auto-creates the schema, applies migrations, and seeds default administrators on first launch."
+        "body": "Self-contained local data layer on the center's own machine. Managed by Entity Framework Core 10.0.3 across 16 relational DbSets, coupled with an automated DatabaseInitializerService that creates the schema and applies migrations by itself."
       },
       {
-        "title": "Integrated Cafeteria POS & Stock Control",
-        "body": "Dual-mode point-of-sale terminal supporting direct walk-in sales (DirectSales) and open session billing (SessionProducts). Features real-time stock deduction, product cost analysis, margin tracking, and low-stock replenishment threshold warnings."
+        "title": "Integrated Cafeteria POS",
+        "body": "Dual-mode point-of-sale terminal supporting direct walk-in sales (DirectSales) and open session billing (SessionProducts). A sale is paid on the spot or charged to a registered customer's balance to pay later, with an optional printed receipt either way."
       },
       {
         "title": "Shift Control & Mandatory Cash Reconciliation",
@@ -1438,7 +1439,7 @@ export const projects: Project[] = [
     ],
     "cover": "home",
     "coverPosition": "center",
-    "seoDescription": "ScoreEver is an EST and Digital SAT practice platform built by Kirollos Magdy: timed exams, question banks, estimated scores and teacher tools, with ASP.NET Core, Next.js and SQL Server.",
+    "seoDescription": "ScoreEver is an EST and Digital SAT practice platform built by Kirollos Magdy: timed exams, question banks, estimated scores and teacher tools.",
     "keywords": [
       "ScoreEver",
       "EST practice platform",
@@ -2031,7 +2032,7 @@ export const projects: Project[] = [
     ],
     "cover": "hero",
     "coverPosition": "center",
-    "seoDescription": "Sunray Cafe is a cold brew café website by Kirollos Magdy, with floating drinks, can reveal cards and an illustrated branch map, built with Next.js, Tailwind CSS and Framer Motion.",
+    "seoDescription": "Sunray Cafe is a cold brew café website by Kirollos Magdy, with floating drinks, can reveal cards and an illustrated branch map. Built with Next.js.",
     "keywords": [
       "Sunray Cafe",
       "café website",
@@ -2231,7 +2232,7 @@ export const projects: Project[] = [
     ],
     "cover": "hero",
     "coverPosition": "center",
-    "seoDescription": "Atrio Studio is an architecture and interior design studio website by Kirollos Magdy, with scroll-driven motion, stacked service panels and an inquiry form, built with Next.js, Tailwind CSS and Framer Motion.",
+    "seoDescription": "Atrio Studio is an architecture and interior design website by Kirollos Magdy, with scroll-driven motion and an inquiry form. Built with Next.js.",
     "keywords": [
       "Atrio Studio",
       "architecture website",
@@ -2406,7 +2407,7 @@ export const projects: Project[] = [
     ],
     "cover": "hero",
     "coverPosition": "center",
-    "seoDescription": "ATHL Furniture is a furniture brand website by Kirollos Magdy: collections, craftsmanship, furnished rooms, reviews and an inquiry form, built with Next.js, Tailwind CSS and Framer Motion.",
+    "seoDescription": "ATHL Furniture is a furniture brand website by Kirollos Magdy: collections, furnished rooms, reviews and an inquiry form. Built with Next.js.",
     "keywords": [
       "ATHL Furniture",
       "furniture website",
@@ -2597,12 +2598,6 @@ export const projects: Project[] = [
         "title": "User Profile",
         "group": "booking",
         "alt": "Travely: User Profile screen"
-      },
-      {
-        "file": "users",
-        "title": "Users",
-        "group": "admin",
-        "alt": "Travely: Users screen"
       },
       {
         "file": "notifications",

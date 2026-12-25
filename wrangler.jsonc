@@ -1,12 +1,23 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portfolio-26",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
+  // The site is served on kiromagdy.com only, not on a second copy at *.workers.dev.
+  "workers_dev": false,
   // Only the build output is uploaded. Source files, .git and config stay private.
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    // Pages and files are served without running the Worker, which keeps them free and fast.
+    "run_worker_first": ["/api/*"]
+  },
+  // Storage for the contact click counts. Created by the deploy itself.
+  "durable_objects": {
+    "bindings": [{ "name": "CONTACT_CLICKS", "class_name": "ContactClicks" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ContactClicks"] }]
 }

@@ -1,10 +1,16 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { Metadata, Viewport } from "next";
-import { getHome } from "@/content/home";
+import { getAbout } from "@/content/about";
+import type { Article } from "@/content/articles";
 import type { Project } from "@/content/projects";
+import { googleReviews } from "@/content/reviews";
 import type { Service } from "@/content/services";
+import type { Solution } from "@/content/solutions";
 import { absoluteUrl, assetUrl, site } from "@/content/site";
-import { localeInfo, locales, type Locale } from "@/i18n/config";
+import { localeInfo, localePath, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { themeColors } from "@/lib/theme";
 
 // Ids that tie the structured data together. They are the same on every page
 // and in every language, so search engines see one person and one business.
@@ -12,7 +18,19 @@ const personId = `${site.url}/#person`;
 const websiteId = `${site.url}/#website`;
 const businessId = `${site.url}/#business`;
 
-const homeShareImage = "/og/home.jpg";
+/**
+ * The 1200x630 picture shown when a page is shared, drawn per language by
+ * scripts/share-images.mjs. Pages about one thing ("/work/kmz-hub") have their
+ * own; the rest ("/", "/work", "/contact") share the home page's.
+ */
+function shareImage(locale: Locale, pagePath: string) {
+  const hasOwn = pagePath.split("/").length > 2;
+  const image = `/og${localePath(locale, hasOwn ? pagePath : "/home")}.jpg`;
+  if (process.env.NODE_ENV === "production" && !existsSync(path.join(process.cwd(), "public", image))) {
+    throw new Error(`No share image at public${image}. Run "npm run share-images".`);
+  }
+  return image;
+}
 
 interface PageMetaInput {
   locale: Locale;
@@ -20,9 +38,9 @@ interface PageMetaInput {
   description: string;
   /** Language-neutral path, e.g. "/work/kmz-hub" */
   path: string;
-  /** Path under /public of a 1200x630 image */
-  image?: string;
   type?: "website" | "article";
+  /** Set on articles: the dates they were published and last changed (YYYY-MM-DD) */
+  article?: { published: string; updated: string };
   /** Set when the title should not get the " | Kirollos Magdy" suffix */
   absoluteTitle?: boolean;
 }
@@ -35,14 +53,15 @@ export function pageMetadata({
   locale,
   title,
   description,
-  path,
-  image = homeShareImage,
+  path: pagePath,
   type = "website",
+  article,
   absoluteTitle = false,
 }: PageMetaInput): Metadata {
-  const url = absoluteUrl(path, locale);
-  const languages: Record<string, string> = { "x-default": absoluteUrl(path, "en") };
-  for (const other of locales) languages[other] = absoluteUrl(path, other);
+  const url = absoluteUrl(pagePath, locale);
+  const image = shareImage(locale, pagePath);
+  const languages: Record<string, string> = { "x-default": absoluteUrl(pagePath, "en") };
+  for (const other of locales) languages[other] = absoluteUrl(pagePath, other);
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -52,7 +71,9 @@ export function pageMetadata({
       title,
       description,
       url,
-      type,
+      ...(article
+        ? { type: "article", publishedTime: article.published, modifiedTime: article.updated, authors: [absoluteUrl("/about", locale)] }
+        : { type }),
       siteName: getDictionary(locale).site.name,
       locale: localeInfo[locale].openGraph,
       alternateLocale: locales.filter((other) => other !== locale).map((other) => localeInfo[other].openGraph),
@@ -89,8 +110,8 @@ export function baseMetadata(locale: Locale): Metadata {
 /** Colour of the browser chrome on phones, matching the light and dark themes. */
 export const siteViewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: themeColors.light },
+    { media: "(prefers-color-scheme: dark)", color: themeColors.dark },
   ],
 };
 
@@ -100,7 +121,7 @@ const areaServed = [{ "@type": "Country", name: "Egypt" }, "Worldwide"];
 
 export function personJsonLd(locale: Locale): JsonLd {
   const t = getDictionary(locale);
-  const { credentials, stack } = getHome(locale);
+  const { credentials, stack } = getAbout(locale);
   return {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -149,11 +170,14 @@ export function businessJsonLd(locale: Locale, services: Service[]): JsonLd {
     "@id": businessId,
     name: t.site.businessName,
     url: `${site.url}/`,
-    image: assetUrl(homeShareImage),
+    image: assetUrl(shareImage(locale, "/")),
     description: t.site.description,
     email: site.email,
     telephone: site.phone,
     founder: { "@id": personId },
+    // Tells search engines that this site and the Google Business Profile are the same business.
+    hasMap: googleReviews.profileUrl,
+    sameAs: [googleReviews.profileUrl],
     address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.countryCode },
     areaServed,
     availableLanguage: ["Arabic", "English"],
@@ -178,9 +202,9 @@ export function profilePageJsonLd(locale: Locale): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    "@id": `${absoluteUrl("/", locale)}#profile`,
-    url: absoluteUrl("/", locale),
-    name: t.meta.homeTitle,
+    "@id": `${absoluteUrl("/about", locale)}#profile`,
+    url: absoluteUrl("/about", locale),
+    name: t.about.title,
     inLanguage: locale,
     isPartOf: { "@id": websiteId },
     mainEntity: { "@id": personId },
@@ -228,6 +252,88 @@ export function serviceJsonLd(locale: Locale, service: Service): JsonLd {
   };
 }
 
+export function solutionJsonLd(locale: Locale, solution: Solution): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: solution.title,
+    serviceType: solution.name,
+    description: solution.seoDescription,
+    url: absoluteUrl(`/solutions/${solution.slug}`, locale),
+    image: assetUrl(shareImage(locale, `/solutions/${solution.slug}`)),
+    inLanguage: locale,
+    provider: { "@id": businessId },
+    areaServed,
+  };
+}
+
+export function solutionListJsonLd(locale: Locale, solutions: Solution[]): JsonLd {
+  const t = getDictionary(locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: t.solutions.title,
+    url: absoluteUrl("/solutions", locale),
+    inLanguage: locale,
+    isPartOf: { "@id": websiteId },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: solutions.map((solution, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: solution.name,
+        url: absoluteUrl(`/solutions/${solution.slug}`, locale),
+      })),
+    },
+  };
+}
+
+export function articleJsonLd(locale: Locale, article: Article): JsonLd {
+  const url = absoluteUrl(`/articles/${article.slug}`, locale);
+  const author = {
+    "@type": "Person",
+    "@id": personId,
+    name: getDictionary(locale).site.name,
+    url: absoluteUrl("/about", locale),
+  };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: article.title,
+    description: article.seoDescription,
+    image: assetUrl(shareImage(locale, `/articles/${article.slug}`)),
+    datePublished: article.published,
+    dateModified: article.updated,
+    inLanguage: locale,
+    author,
+    publisher: author,
+    isPartOf: { "@id": websiteId },
+    mainEntityOfPage: url,
+  };
+}
+
+export function articleListJsonLd(locale: Locale, articles: Article[]): JsonLd {
+  const t = getDictionary(locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: t.articles.title,
+    url: absoluteUrl("/articles", locale),
+    inLanguage: locale,
+    isPartOf: { "@id": websiteId },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: articles.map((article, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: article.title,
+        url: absoluteUrl(`/articles/${article.slug}`, locale),
+      })),
+    },
+  };
+}
+
 export function projectJsonLd(locale: Locale, project: Project): JsonLd {
   const url = absoluteUrl(`/work/${project.slug}`, locale);
   const data: JsonLd = {
@@ -239,7 +345,7 @@ export function projectJsonLd(locale: Locale, project: Project): JsonLd {
     name: project.title,
     description: project.intro,
     url,
-    image: assetUrl(`/og/work/${project.slug}.jpg`),
+    image: assetUrl(shareImage(locale, `/work/${project.slug}`)),
     inLanguage: locale,
     creator: { "@id": personId },
     dateCreated: project.created || undefined,

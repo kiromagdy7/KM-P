@@ -23,12 +23,29 @@ export function localePath(locale: Locale, path: string) {
   return `/ar${path}`;
 }
 
+/** Addresses the two 404 pages are built under. Each one switches to the other. */
+const notFoundPaths = ["/404", "/_not-found", "/ar/404"];
+
 /** The same page in the other language, given the address currently open. */
 export function switchLocalePath(pathname: string) {
-  if (pathname === "/ar" || pathname.startsWith("/ar/")) {
-    return pathname.slice(3) || "/";
-  }
+  const arabic = pathname === "/ar" || pathname.startsWith("/ar/");
+  if (notFoundPaths.includes(pathname)) return arabic ? "/404" : "/ar/404";
+  if (arabic) return pathname.slice(3) || "/";
   return pathname === "/" ? "/ar" : `/ar${pathname}`;
+}
+
+/** The forms a counted word takes. English needs two; Arabic changes for 1, 2, 3 to 10, and 11 to 99. */
+export type CountForms = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
+
+/** A number with its word in the right form: 15 -> "15 projects" / "15 مشروعاً". */
+export function countOf(locale: Locale, count: number, forms: CountForms) {
+  return fill(forms[new Intl.PluralRules(locale).select(count)] ?? forms.other, { count });
+}
+
+/** A calendar date written out: 2026-12-24 -> "24 December 2026" / "24 ديسمبر 2026". */
+export function formatDate(locale: Locale, date: string) {
+  const format = new Intl.DateTimeFormat(locale === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { dateStyle: "long", timeZone: "UTC" });
+  return format.format(new Date(date));
 }
 
 /** Fills {placeholders} in a dictionary string: fill("All {count} projects", { count: 10 }). */

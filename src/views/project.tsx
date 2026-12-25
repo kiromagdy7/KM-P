@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaBand } from "@/components/cta-band";
 import { Gallery, type GalleryItem } from "@/components/gallery";
+import { WhatsAppIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { ProjectCard } from "@/components/project-card";
@@ -12,8 +13,10 @@ import { SiteImage } from "@/components/site-image";
 import { SiteLink as Link } from "@/components/site-link";
 import { buttonClass, Section } from "@/components/ui";
 import { reviewForProject } from "@/content/reviews";
+import { whatsappUrl } from "@/content/site";
+import { getSolutionForProject } from "@/content/solutions";
 import { getProject, getProjects } from "@/content/work";
-import { fill, localePath, type Locale } from "@/i18n/config";
+import { countOf, fill, localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveImage, shotPath } from "@/lib/images";
 import { breadcrumbJsonLd, pageMetadata, projectJsonLd } from "@/lib/seo";
@@ -27,7 +30,6 @@ export function projectMetadata(locale: Locale, slug: string): Metadata {
     title: `${project.title}: ${project.tagline}`,
     description: project.seoDescription,
     path: `/work/${project.slug}`,
-    image: `/og/work/${project.slug}.jpg`,
     type: "article",
   });
 }
@@ -68,6 +70,8 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
   });
 
   const review = reviewForProject(project.slug);
+  const solution = getSolutionForProject(locale, project.slug);
+  const whatsappMessage = fill(t.site.whatsappProjectMessage, { project: project.title });
 
   const cover = project.shots.find((shot) => shot.file === project.cover);
 
@@ -99,10 +103,31 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
                     />
                   </a>
                 ) : null}
-                <Link href={localePath(locale, "/contact")} className={buttonClass(project.liveUrl ? "secondary" : "primary")}>
+                <a
+                  href={whatsappUrl(whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClass(project.liveUrl ? "secondary" : "primary")}
+                >
+                  <WhatsAppIcon className="size-4" />
                   {t.project.askSimilar}
-                </Link>
+                </a>
               </div>
+
+              {solution ? (
+                <p className="mt-7 animate-rise [animation-delay:300ms]">
+                  <Link
+                    href={localePath(locale, `/solutions/${solution.slug}`)}
+                    className="link-underline group inline-flex items-center gap-2 font-medium"
+                  >
+                    {solution.projectLink}
+                    <ArrowRight
+                      className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+                      aria-hidden
+                    />
+                  </Link>
+                </p>
+              ) : null}
             </div>
 
             <dl className="animate-rise self-start border-t border-line text-[0.9375rem] [animation-delay:200ms]">
@@ -114,19 +139,16 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
               ))}
               {review ? (
                 // Jumps to the client's review further down, which then glows.
-                <div className="border-b border-line">
-                  <a
-                    href="#review"
-                    aria-label={t.project.clientRatingAria}
-                    className="group flex items-center justify-between gap-6 py-3"
-                  >
-                    <span className="text-muted transition-colors duration-200 group-hover:text-ink">{t.project.clientRating}</span>
-                    <span className="inline-flex items-center gap-2 font-medium">
+                // The link covers the whole row.
+                <div className="group relative flex items-center justify-between gap-6 border-b border-line py-3">
+                  <dt className="text-muted transition-colors duration-200 group-hover:text-ink">{t.project.clientRating}</dt>
+                  <dd className="font-medium">
+                    <a href="#review" aria-label={t.project.clientRatingAria} className="inline-flex items-center gap-2 after:absolute after:inset-0">
                       <Stars className="text-[0.9375rem]" />
                       <span className="tabular-nums">5.0</span>
                       <ArrowDown className="size-3.5 text-muted transition-transform duration-300 group-hover:translate-y-0.5 group-hover:text-ink" aria-hidden />
-                    </span>
-                  </a>
+                    </a>
+                  </dd>
                 </div>
               ) : null}
             </dl>
@@ -212,7 +234,7 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
                 <h2 id="screenshots-heading" className="text-heading font-semibold">
                   {t.project.screenshots}
                 </h2>
-                <p className="mt-3 mb-10 text-muted">{fill(t.project.screenshotsLede, { count: project.shots.length })}</p>
+                <p className="mt-3 mb-10 text-muted">{fill(t.project.screenshotsLede, { screens: countOf(locale, project.shots.length, t.project.screensCount) })}</p>
               </Reveal>
               <Gallery items={galleryItems} groups={project.groups} align={project.coverPosition} />
             </div>
@@ -224,7 +246,7 @@ export function ProjectView({ locale, slug }: { locale: Locale; slug: string }) 
         locale={locale}
         heading={t.project.ctaHeading}
         body={t.project.ctaBody}
-        whatsappMessage={fill(t.site.whatsappProjectMessage, { project: project.title })}
+        whatsappMessage={whatsappMessage}
       />
 
       <section aria-labelledby="more-heading" className="border-t border-line py-20 lg:py-24">

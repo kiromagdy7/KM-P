@@ -81,7 +81,7 @@ const en: Service[] = [
     ],
     seoTitle: "POS and ERP system developer in Egypt",
     seoDescription:
-      "Custom POS and ERP systems for shops, workshops and multi-branch businesses: sales, stock, accounts, permissions and Arabic invoices. Built by Kirollos Magdy in Alexandria, Egypt.",
+      "Custom POS and ERP systems for shops, workshops and multi-branch businesses: sales, stock, accounts, permissions and Arabic invoices. By Kirollos Magdy.",
     whatsappMessage: "Hi Kirollos, I need a POS/ERP system for my business.",
   },
   {
@@ -119,7 +119,7 @@ const en: Service[] = [
         body: "I set up the domain, hosting and SSL, and hand over a site that is live and yours.",
       },
     ],
-    projects: ["physiotherapy", "tahwega-cafe", "wistore", "athl-furniture"],
+    projects: ["scoreever", "physiotherapy", "tahwega-cafe", "athl-furniture"],
     faqs: [
       {
         question: "Can I update the content myself?",
@@ -139,7 +139,7 @@ const en: Service[] = [
     ],
     seoTitle: "Website and web application developer in Egypt",
     seoDescription:
-      "Business websites and web applications with bookings, accounts and online payment, in Arabic and English. Designed and built by Kirollos Magdy with Next.js and ASP.NET Core.",
+      "Business websites and web applications with accounts, bookings and online payment, in Arabic and English. Designed and built by Kirollos Magdy.",
     whatsappMessage: "Hi Kirollos, I need a website for my business.",
   },
   {
@@ -194,7 +194,7 @@ const en: Service[] = [
     ],
     seoTitle: "Windows desktop software developer in Egypt",
     seoDescription:
-      "Custom Windows desktop software that works offline and connects to thermal printers and barcode scanners. Built with C# and .NET by Kirollos Magdy in Alexandria, Egypt.",
+      "Custom Windows desktop software that works offline and connects to thermal printers and barcode scanners. Built with C# and .NET by Kirollos Magdy.",
     whatsappMessage: "Hi Kirollos, I need a desktop program for my business.",
   },
 ];
@@ -296,7 +296,7 @@ const ar: Service[] = [
         body: "أجهّز الدومين والاستضافة وشهادة SSL، وأسلّمك موقعاً يعمل وملكيته لك.",
       },
     ],
-    projects: ["physiotherapy", "tahwega-cafe", "wistore", "athl-furniture"],
+    projects: ["scoreever", "physiotherapy", "tahwega-cafe", "athl-furniture"],
     faqs: [
       {
         question: "هل أستطيع تعديل المحتوى بنفسي؟",

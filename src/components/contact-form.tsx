@@ -10,11 +10,12 @@ import { buttonClass } from "@/components/ui";
 import { site } from "@/content/site";
 import { localeInfo } from "@/i18n/config";
 import { useI18n } from "@/i18n/provider";
+import { trackContact } from "@/lib/contact-events";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 const fieldClass =
-  "mt-2 w-full rounded-[5px] border border-line-strong bg-paper px-3.5 py-3 text-base text-ink placeholder:text-muted/70 transition-colors duration-200 hover:border-muted focus:border-ink focus:outline-none";
+  "mt-2 w-full rounded-[5px] border border-line-strong bg-paper px-3.5 py-3 text-base text-ink placeholder:text-muted transition-colors duration-200 hover:border-muted focus:border-ink focus:outline-none";
 
 const swap = {
   initial: { opacity: 0, y: 12 },
@@ -22,6 +23,15 @@ const swap = {
   exit: { opacity: 0, y: -8 },
   transition: { duration: 0.4, ease: easeOutSoft },
 } as const;
+
+// Accepts local and international numbers, typed with Arabic or Latin digits,
+// spaces, dashes or brackets, as long as there are 8 to 15 digits.
+const phonePattern = "[\\s\\-\\(\\)+]*([0-9٠-٩][\\s\\-\\(\\)]*){8,15}";
+
+/** Arabic digits become Latin ones, so the number can be dialled or pasted as it arrives. */
+function latinDigits(value: string) {
+  return value.replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660));
+}
 
 /** Sends the message to Formspree and reports the result in place, without leaving the page. */
 export function ContactForm() {
@@ -42,6 +52,9 @@ export function ContactForm() {
 
     // Tells you which language version of the site the message came from.
     data.append("site_language", locale);
+    data.set("phone", latinDigits(String(data.get("phone") ?? "")));
+    // The form service treats this field as a reply address, so leave it out when it is empty.
+    if (!data.get("email")) data.delete("email");
 
     setStatus("sending");
     try {
@@ -54,6 +67,7 @@ export function ContactForm() {
       form.reset();
       setProjectType("");
       setStatus("sent");
+      trackContact("form");
     } catch {
       setStatus("error");
     }
@@ -93,61 +107,77 @@ export function ContactForm() {
               <input type="text" name="name" required autoComplete="name" placeholder={t.form.namePlaceholder} className={fieldClass} />
             </label>
             <label className="block text-sm font-medium">
+              {t.form.phone}
+              {/* Numbers and email addresses are typed left to right in every language. */}
+              <input
+                type="tel"
+                name="phone"
+                required
+                dir="ltr"
+                autoComplete="tel"
+                pattern={phonePattern}
+                title={t.form.phoneHint}
+                placeholder={t.form.phonePlaceholder}
+                className={`${fieldClass} rtl:text-right`}
+              />
+            </label>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className="block text-sm font-medium">
               {t.form.email}
-              {/* Email addresses are typed left to right in every language. */}
               <input
                 type="email"
                 name="email"
-                required
                 dir="ltr"
                 autoComplete="email"
                 placeholder={t.form.emailPlaceholder}
                 className={`${fieldClass} rtl:text-right`}
               />
             </label>
-          </div>
 
-          <div>
-            <label htmlFor="project-type" className="block text-sm font-medium">
-              {t.form.need}
-            </label>
-            {/* A custom list instead of the browser's <select>, so the open menu matches the site in both themes. */}
-            <Select.Root name="project_type" required dir={localeInfo[locale].dir} value={projectType} onValueChange={setProjectType}>
-              <Select.Trigger
-                id="project-type"
-                className={`${fieldClass} group flex items-center justify-between gap-3 text-start data-[placeholder]:text-muted/70`}
-              >
-                <Select.Value placeholder={t.form.needPlaceholder} />
-                <Select.Icon>
-                  <ChevronDown
-                    className="size-4 text-muted transition-transform duration-300 group-data-[state=open]:rotate-180"
-                    aria-hidden
-                  />
-                </Select.Icon>
-              </Select.Trigger>
-              <Select.Portal>
-                <Select.Content
-                  position="popper"
-                  sideOffset={6}
-                  className="z-50 w-[var(--radix-select-trigger-width)] origin-top overflow-hidden rounded-md border border-line-strong bg-paper text-ink shadow-[0_12px_32px_-8px_rgba(0,0,0,0.25)] data-[state=open]:animate-rise"
+            <div>
+              <label htmlFor="project-type" className="block text-sm font-medium">
+                {t.form.need}
+              </label>
+              {/* A custom list instead of the browser's <select>, so the open menu matches the site in both themes. */}
+              <Select.Root name="project_type" required dir={localeInfo[locale].dir} value={projectType} onValueChange={setProjectType}>
+                <Select.Trigger
+                  id="project-type"
+                  className={`${fieldClass} group flex items-center justify-between gap-3 text-start data-[placeholder]:text-muted`}
                 >
-                  <Select.Viewport className="p-1.5">
-                    {t.form.types.map((type) => (
-                      <Select.Item
-                        key={type}
-                        value={type}
-                        className="flex cursor-pointer items-center justify-between gap-3 rounded px-3 py-2.5 text-[0.9375rem] outline-none transition-colors duration-150 select-none data-[highlighted]:bg-wash data-[state=checked]:font-medium"
-                      >
-                        <Select.ItemText>{type}</Select.ItemText>
-                        <Select.ItemIndicator>
-                          <Check className="size-4 text-accent" aria-hidden />
-                        </Select.ItemIndicator>
-                      </Select.Item>
-                    ))}
-                  </Select.Viewport>
-                </Select.Content>
-              </Select.Portal>
-            </Select.Root>
+                  <Select.Value placeholder={t.form.needPlaceholder} />
+                  <Select.Icon>
+                    <ChevronDown
+                      className="size-4 text-muted transition-transform duration-300 group-data-[state=open]:rotate-180"
+                      aria-hidden
+                    />
+                  </Select.Icon>
+                </Select.Trigger>
+                <Select.Portal>
+                  <Select.Content
+                    position="popper"
+                    sideOffset={6}
+                    className="z-50 w-[var(--radix-select-trigger-width)] origin-top overflow-hidden rounded-md border border-line-strong bg-paper text-ink shadow-[0_12px_32px_-8px_rgba(0,0,0,0.25)] data-[state=open]:animate-rise"
+                  >
+                    <Select.Viewport className="p-1.5">
+                      {t.form.types.map((type) => (
+                        <Select.Item
+                          key={type}
+                          value={type}
+                          className="flex cursor-pointer items-center justify-between gap-3 rounded px-3 py-2.5 text-[0.9375rem] outline-none transition-colors duration-150 select-none data-[highlighted]:bg-wash data-[state=checked]:font-medium"
+                        >
+                          <Select.ItemText>{type}</Select.ItemText>
+                          <Select.ItemIndicator>
+                            <Check className="size-4 text-accent" aria-hidden />
+                          </Select.ItemIndicator>
+                        </Select.Item>
+                      ))}
+                    </Select.Viewport>
+                  </Select.Content>
+                </Select.Portal>
+              </Select.Root>
+            </div>
           </div>
 
           {/* Grows to fill the column on wide screens, so the form matches the contact list's height. */}

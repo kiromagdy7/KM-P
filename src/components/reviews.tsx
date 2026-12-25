@@ -40,7 +40,6 @@ export function GoogleRating({
       href={googleReviews.url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={fill(t.reviews.googleAria, values)}
       className={cn(
         "group inline-flex text-[0.9375rem]",
         stacked ? "flex-col items-start gap-2" : "items-center gap-x-2.5 gap-y-1",
@@ -50,12 +49,14 @@ export function GoogleRating({
       <span className="inline-flex items-center gap-2.5">
         <GoogleIcon className="size-[1.125rem] shrink-0" />
         <span className="font-semibold tabular-nums">{values.rating}</span>
+        <span className="sr-only">{t.reviews.googleOutOf}</span>
         <Stars className="text-[0.9375rem]" />
       </span>
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
         <span className="text-muted underline decoration-line-strong underline-offset-4 transition-colors duration-200 group-hover:text-ink group-hover:decoration-ink">
           {fill(t.reviews.googleCount, values)}
         </span>
+        <span className="sr-only">{t.reviews.googleNewTab}</span>
         <ArrowUpRight
           className="size-3.5 text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
           aria-hidden

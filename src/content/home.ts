@@ -3,21 +3,8 @@ import type { Locale } from "@/i18n/config";
 export interface HomeContent {
   /** The steps of a project, in order */
   process: { title: string; body: string }[];
-  credentials: { title: string; issuer: string; year: string }[];
-  stack: { area: string; items: string[] }[];
   faqs: { question: string; answer: string }[];
 }
-
-// Tool names stay in English in both languages; only the group names are translated.
-const stackItems = {
-  backend: ["C#", "ASP.NET Core", "Web API", "MVC", "Entity Framework Core", "LINQ", "SignalR", "JWT authentication", "Clean Architecture", "Modular Monolith", "FluentValidation", "Hangfire"],
-  frontend: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "Bootstrap", "React Hook Form", "Zod", "Zustand"],
-  desktop: [".NET MAUI", "Blazor Hybrid", "WPF"],
-  data: ["SQL Server", "SQLite", "Stored procedures", "Query optimization"],
-  deployment: ["Windows VPS", "IIS", "Linux (Ubuntu)", "Nginx", "Cloudflare", "GitHub Actions (CI/CD)", "SSL setup"],
-  security: ["JWT and refresh token rotation", "Google OAuth 2.0", "TOTP two-factor authentication", "Argon2id and PBKDF2 password hashing", "CSRF protection", "Rate limiting", "Content Security Policy", "OWASP Top 10"],
-  tools: ["Git and GitHub", "Visual Studio", "Postman", "Swagger", "SSMS", "Figma", "Brevo", "QuestPDF", "Google Search Console"],
-};
 
 const en: HomeContent = {
   process: [
@@ -37,22 +24,6 @@ const en: HomeContent = {
       title: "Launch and handover",
       body: "I deploy the system, set it up with your data and show your team how to use it. After launch I stay available for fixes and new features.",
     },
-  ],
-  credentials: [
-    { title: "Full Stack .NET Web Developer", issuer: "Digital Egypt Pioneers Initiative (DEPI)", year: "2025" },
-    { title: "Top Student, Certificate of Appreciation", issuer: "DEPI, Ministry of Communications and Information Technology", year: "2025" },
-    { title: "React Bootcamp, Best Project", issuer: "IEEE Alexandria Student Branch", year: "2026" },
-    { title: "AI Advanced: Empower Yourself", issuer: "Microsoft and MCIT, Fast Lane", year: "2026" },
-    { title: "Build with AI: Masr Edition", issuer: "Google for Developers and ITI", year: "2026" },
-  ],
-  stack: [
-    { area: "Back end", items: stackItems.backend },
-    { area: "Front end", items: stackItems.frontend },
-    { area: "Desktop", items: stackItems.desktop },
-    { area: "Data", items: stackItems.data },
-    { area: "Deployment", items: stackItems.deployment },
-    { area: "Security", items: stackItems.security },
-    { area: "Tools", items: stackItems.tools },
   ],
   faqs: [
     {
@@ -111,22 +82,6 @@ const ar: HomeContent = {
       title: "التشغيل والتسليم",
       body: "أشغّل النظام، وأجهّزه ببياناتك، وأدرّب فريقك على استخدامه. وبعد التشغيل أبقى متاحاً للإصلاحات والإضافات الجديدة.",
     },
-  ],
-  credentials: [
-    { title: "Full Stack .NET Web Developer", issuer: "مبادرة رواد مصر الرقمية (DEPI)", year: "2025" },
-    { title: "الطالب المتميّز، شهادة تقدير", issuer: "DEPI، وزارة الاتصالات وتكنولوجيا المعلومات", year: "2025" },
-    { title: "React Bootcamp، أفضل مشروع", issuer: "IEEE، فرع طلاب الإسكندرية", year: "2026" },
-    { title: "AI Advanced: Empower Yourself", issuer: "مايكروسوفت ووزارة الاتصالات، Fast Lane", year: "2026" },
-    { title: "Build with AI: Masr Edition", issuer: "Google for Developers ومعهد تكنولوجيا المعلومات (ITI)", year: "2026" },
-  ],
-  stack: [
-    { area: "الخادم", items: stackItems.backend },
-    { area: "الواجهات", items: stackItems.frontend },
-    { area: "الديسكتوب", items: stackItems.desktop },
-    { area: "قواعد البيانات", items: stackItems.data },
-    { area: "التشغيل", items: stackItems.deployment },
-    { area: "الحماية", items: stackItems.security },
-    { area: "الأدوات", items: stackItems.tools },
   ],
   faqs: [
     {

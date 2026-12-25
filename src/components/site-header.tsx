@@ -14,8 +14,10 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
   const items: NavItem[] = [
     { href: localePath(locale, "/work"), label: t.nav.work },
+    { href: localePath(locale, "/solutions"), label: t.nav.solutions },
     { href: localePath(locale, "/services"), label: t.nav.services },
-    { href: localePath(locale, "/#about"), label: t.nav.about },
+    { href: localePath(locale, "/articles"), label: t.nav.articles, wideOnly: true },
+    { href: localePath(locale, "/about"), label: t.nav.about },
     { href: localePath(locale, "/contact"), label: t.nav.contact },
   ];
 
@@ -32,7 +34,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </nav>
 
         <div className="flex items-center gap-1.5">
-          <LanguageSwitch className="max-md:hidden" />
+          <LanguageSwitch />
           <ThemeToggle />
           <Link href={localePath(locale, "/contact")} className={buttonClass("primary", "sm", "max-sm:hidden")}>
             {t.actions.startProject}

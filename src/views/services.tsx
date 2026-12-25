@@ -9,10 +9,12 @@ import { JsonLd } from "@/components/json-ld";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { ProjectCard } from "@/components/project-card";
 import { SiteLink as Link } from "@/components/site-link";
+import { SolutionLinks } from "@/components/solution-links";
 import { buttonClass, Section } from "@/components/ui";
 import { getHome } from "@/content/home";
 import { getService, getServices } from "@/content/services";
 import { whatsappUrl } from "@/content/site";
+import { getSolutions } from "@/content/solutions";
 import { getProject } from "@/content/work";
 import { localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -46,10 +48,10 @@ export function ServicesView({ locale }: { locale: Locale }) {
           <p className="mt-6 max-w-[58ch] animate-rise text-lead text-muted [animation-delay:90ms]">{t.services.intro}</p>
         </header>
 
-        <Stagger as="ul" className="mt-16 border-t border-line" gap={0.12}>
+        {/* Close to the top of the page, so it does not wait for scripts to appear. */}
+        <ul className="mt-16 animate-rise border-t border-line [animation-delay:160ms]">
           {services.map((service) => (
-            <StaggerItem
-              as="li"
+            <li
               key={service.slug}
               className="grid gap-8 border-b border-line py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16"
             >
@@ -79,10 +81,14 @@ export function ServicesView({ locale }: { locale: Locale }) {
                   />
                 </Link>
               </div>
-            </StaggerItem>
+            </li>
           ))}
-        </Stagger>
+        </ul>
       </div>
+
+      <Section title={t.solutions.byBusinessTitle} lede={t.solutions.byBusinessLede}>
+        <SolutionLinks locale={locale} solutions={getSolutions(locale)} />
+      </Section>
 
       <Section title={t.home.processTitle} lede={t.services.processLede}>
         <Stagger as="ol" className="grid gap-x-10 gap-y-10 sm:grid-cols-2" gap={0.12}>
@@ -127,6 +133,7 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
   ];
 
   const related = service.projects.flatMap((projectSlug) => getProject(locale, projectSlug) ?? []);
+  const solutions = getSolutions(locale).filter((solution) => solution.services.includes(service.slug));
 
   return (
     <>
@@ -169,6 +176,10 @@ export function ServiceView({ locale, slug }: { locale: Locale; slug: string }) 
             </StaggerItem>
           ))}
         </Stagger>
+      </Section>
+
+      <Section title={t.solutions.byBusinessTitle} lede={t.solutions.byBusinessLede}>
+        <SolutionLinks locale={locale} solutions={solutions} />
       </Section>
 
       <Section title={t.home.faqTitle}>

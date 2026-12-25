@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaBand } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
-import { Stagger, StaggerItem } from "@/components/motion";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { ProjectCard } from "@/components/project-card";
 import { getProjects } from "@/content/work";
-import { fill, type Locale } from "@/i18n/config";
+import { countOf, fill, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { breadcrumbJsonLd, pageMetadata, projectListJsonLd } from "@/lib/seo";
 
@@ -35,7 +35,7 @@ export function WorkView({ locale }: { locale: Locale }) {
         <header className="mt-8 max-w-[52rem]">
           <h1 className="animate-rise text-title font-semibold">{t.work.title}</h1>
           <p className="mt-6 max-w-[58ch] animate-rise text-lead text-muted [animation-delay:90ms]">
-            {fill(t.work.intro, { count: projects.length })}
+            {fill(t.work.intro, { projects: countOf(locale, projects.length, t.work.count) })}
           </p>
         </header>
 
@@ -43,13 +43,20 @@ export function WorkView({ locale }: { locale: Locale }) {
           <h2 id="commissioned-heading" className="border-b border-line pb-4 text-xl font-semibold tracking-[-0.02em]">
             {t.work.commissioned}
           </h2>
-          <Stagger className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2">
-            {commissioned.map((project, index) => (
-              <StaggerItem key={project.slug}>
-                <ProjectCard project={project} locale={locale} sizes={cardSizes} eager={index < 2} />
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <div className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2">
+            {commissioned.map((project, index) =>
+              // The first row is on screen as the page opens, so it does not wait for scripts to appear.
+              index < 2 ? (
+                <div key={project.slug} className="animate-rise [animation-delay:160ms]">
+                  <ProjectCard project={project} locale={locale} sizes={cardSizes} eager />
+                </div>
+              ) : (
+                <Reveal key={project.slug}>
+                  <ProjectCard project={project} locale={locale} sizes={cardSizes} />
+                </Reveal>
+              ),
+            )}
+          </div>
         </section>
 
         <section aria-labelledby="personal-heading" className="mt-24">

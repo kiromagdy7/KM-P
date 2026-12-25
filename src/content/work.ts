@@ -35,7 +35,7 @@ function translate(project: Project): Project {
       const shotTitle = ar.shotTitles[shot.file] ?? shot.title;
       return { ...shot, title: shotTitle, alt: `${title}: ${shotTitle}` };
     }),
-    seoDescription: ar.summary,
+    seoDescription: ar.seoDescription ?? ar.summary,
   };
 }
 

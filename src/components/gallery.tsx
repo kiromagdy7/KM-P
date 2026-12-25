@@ -91,7 +91,7 @@ export function Gallery({ items, groups, align }: GalleryProps) {
         group === id ? "border-ink bg-ink text-paper" : "border-line text-muted hover:border-ink hover:text-ink",
       )}
     >
-      {label} <span className="tabular-nums opacity-70">{count}</span>
+      {label} <span className="tabular-nums">{count}</span>
     </button>
   );
 
@@ -178,8 +178,10 @@ export function Gallery({ items, groups, align }: GalleryProps) {
             <div className="flex shrink-0 items-center justify-between gap-4 px-4 py-3 sm:px-6">
               <p className="min-w-0 truncate text-[0.9375rem]">
                 <span className="font-medium">{current.title}</span>
-                <span dir="ltr" className="ms-3 inline-block tabular-nums text-white/60">
-                  {position} / {visible.length}
+                <span className="ms-3 inline-block tabular-nums text-white/60">
+                  <span dir="ltr" className="inline-block">
+                    {position} / {visible.length}
+                  </span>
                 </span>
               </p>
               <button

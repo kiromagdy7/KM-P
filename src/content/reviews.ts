@@ -27,6 +27,8 @@ export const googleReviews = {
   count: 21,
   // Opens the reviews list of the profile directly (Place ID of "Kirollos Magdy").
   url: "https://search.google.com/local/reviews?placeid=ChIJoapXy69K9mYRO5IkMvcY8Gc",
+  /** The whole profile on Google Maps: reviews, photos, phone and website. */
+  profileUrl: "https://www.google.com/maps?cid=7489513630294381115",
 };
 
 /** In the order they are shown. */

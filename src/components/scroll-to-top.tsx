@@ -52,7 +52,7 @@ export function HomeLogo({ href, label, className, children }: HomeLogoProps) {
 /** How far down (in viewport heights) the visitor scrolls before the button appears. */
 const SHOW_AFTER = 0.8;
 
-/** Floating "back to top" button, on large screens only (phones get the WhatsApp button there). */
+/** Floating "back to top" button, on large screens only. Sits just above the WhatsApp button, centred on it. */
 export function BackToTop() {
   const { t } = useI18n();
   const [visible, setVisible] = useState(false);
@@ -81,7 +81,7 @@ export function BackToTop() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.9 }}
           transition={{ duration: 0.35, ease: easeOutSoft }}
-          className="press group fixed end-6 bottom-6 z-30 hidden size-12 place-items-center rounded-full border border-line-strong bg-paper/85 text-ink shadow-[0_6px_24px_rgba(0,0,0,0.18)] backdrop-blur-md transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-paper lg:grid"
+          className="press group fixed end-[1.625rem] bottom-[5.5rem] z-30 hidden size-12 place-items-center rounded-full border border-line-strong bg-paper/85 text-ink shadow-[0_6px_24px_rgba(0,0,0,0.18)] backdrop-blur-md transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-paper lg:grid"
         >
           <ArrowUp className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden />
         </m.button>

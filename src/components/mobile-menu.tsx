@@ -59,7 +59,7 @@ export function MobileMenu({ items, homeHref }: { items: NavItem[]; homeHref: st
                 <Link
                   href={item.href}
                   onClick={close}
-                  className="block py-4 text-[2rem] leading-tight font-semibold tracking-[-0.035em] transition-colors duration-200 hover:text-accent active:text-accent"
+                  className="block py-4 text-[2rem] leading-tight font-semibold tracking-[-0.035em] transition-colors duration-200 hover:text-accent active:text-accent [@media(max-height:46rem)]:py-2.5 [@media(max-height:46rem)]:text-[1.625rem]"
                 >
                   {item.label}
                 </Link>

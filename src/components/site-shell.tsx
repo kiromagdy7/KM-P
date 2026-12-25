@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ContactTracker } from "@/components/contact-tracker";
 import { MotionProvider } from "@/components/motion";
 import { BackToTop } from "@/components/scroll-to-top";
 import { SiteFooter } from "@/components/site-footer";
@@ -60,6 +61,7 @@ export function SiteDocument({ locale, fontClassName, children }: SiteDocumentPr
             <SiteFooter locale={locale} />
             <WhatsAppButton locale={locale} />
             <BackToTop />
+            <ContactTracker />
           </MotionProvider>
         </I18nProvider>
       </body>

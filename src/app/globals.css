@@ -234,6 +234,11 @@
     font-family: var(--font-arabic-display), var(--font-arabic-body), ui-sans-serif, system-ui, sans-serif;
   }
 
+  /* A few Arabic words on English pages (language switch, clients' own words): the device's own Arabic font, with nothing to download. */
+  :lang(en) [lang="ar"] {
+    font-family: "SF Arabic", "Segoe UI", "Noto Sans Arabic", system-ui, sans-serif;
+  }
+
   /* Negative tracking pulls joined Arabic letters apart, so it is switched off everywhere. */
   :lang(ar) {
     letter-spacing: 0 !important;

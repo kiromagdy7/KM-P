@@ -1,9 +1,10 @@
 "use client";
 
-import type { MouseEvent } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useEffect, type MouseEvent } from "react";
 import { iconButtonClass } from "@/components/ui";
 import { useI18n } from "@/i18n/provider";
+import { paintBrowserBar } from "@/lib/theme";
 
 /** Length of the theme switch animation, in milliseconds. */
 const DURATION = 900;
@@ -21,12 +22,29 @@ const EASING = "cubic-bezier(0.16, 1, 0.3, 1)";
 export function ThemeToggle() {
   const { t } = useI18n();
 
+  // Next.js puts fresh theme-color tags in <head> on every navigation, so a saved choice is applied again each time.
+  useEffect(() => {
+    function applySavedChoice() {
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved) paintBrowserBar(saved === "dark");
+      } catch {
+        // Storage is blocked, so there is no saved choice.
+      }
+    }
+    applySavedChoice();
+    const observer = new MutationObserver(applySavedChoice);
+    observer.observe(document.head, { childList: true });
+    return () => observer.disconnect();
+  }, []);
+
   function toggle(event: MouseEvent<HTMLButtonElement>) {
     const root = document.documentElement;
     const dark = !root.classList.contains("dark");
 
     function apply() {
       root.classList.toggle("dark", dark);
+      paintBrowserBar(dark);
       try {
         localStorage.setItem("theme", dark ? "dark" : "light");
       } catch {
