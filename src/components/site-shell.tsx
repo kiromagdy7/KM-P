@@ -59,7 +59,7 @@ export function SiteDocument({ locale, fontClassName, children }: SiteDocumentPr
               {children}
             </main>
             <SiteFooter locale={locale} />
-            <WhatsAppButton locale={locale} />
+            <WhatsAppButton />
             <BackToTop />
             <ContactTracker />
           </MotionProvider>

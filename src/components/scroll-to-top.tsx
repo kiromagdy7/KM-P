@@ -52,13 +52,12 @@ export function HomeLogo({ href, label, className, children }: HomeLogoProps) {
 /** How far down (in viewport heights) the visitor scrolls before the button appears. */
 const SHOW_AFTER = 0.8;
 
-/** Floating "back to top" button, on large screens only. Sits just above the WhatsApp button, centred on it. */
-export function BackToTop() {
-  const { t } = useI18n();
-  const [visible, setVisible] = useState(false);
+/** Whether the visitor has scrolled far enough for the "back to top" button. */
+export function useScrolledDown() {
+  const [scrolledDown, setScrolledDown] = useState(false);
 
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > window.innerHeight * SHOW_AFTER);
+    const update = () => setScrolledDown(window.scrollY > window.innerHeight * SHOW_AFTER);
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -67,6 +66,14 @@ export function BackToTop() {
       window.removeEventListener("resize", update);
     };
   }, []);
+
+  return scrolledDown;
+}
+
+/** Floating "back to top" button, on large screens only. Sits just above the WhatsApp button, centred on it. */
+export function BackToTop() {
+  const { t } = useI18n();
+  const visible = useScrolledDown();
 
   return (
     <AnimatePresence>

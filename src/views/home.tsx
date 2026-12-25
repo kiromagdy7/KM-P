@@ -36,7 +36,7 @@ export function homeMetadata(locale: Locale): Metadata {
 
 // Each word of the name slides up from behind a mask. On phones the name is sized
 // from the screen width so it always fits on one line; beside the portrait (md and
-// up) it may wrap to two. The extra padding keeps the mask from cutting off letter
+// up) it is always two. The extra padding keeps the mask from cutting off letter
 // tails ("g", "y"), the end of the last letter, and, in Arabic, the dots and strokes
 // that sit above and below the line.
 const nameLineMask =
@@ -81,6 +81,8 @@ export function HomeView({ locale }: { locale: Locale }) {
               <span className={nameLineMask}>
                 <span className="block animate-line-up [animation-delay:80ms]">{firstName}</span>
               </span>{" "}
+              {/* Without it the narrower stand-in font fits the name on one line, and the page jumps when the real font arrives. */}
+              <br className="max-md:hidden" />
               <span className={lastNameLineMask}>
                 <span className="block animate-line-up [animation-delay:170ms]">
                   {lastName}
@@ -119,7 +121,8 @@ export function HomeView({ locale }: { locale: Locale }) {
                 className="size-full object-cover"
               />
             </div>
-            <p className="absolute start-3 bottom-3 flex animate-rise items-center gap-2.5 rounded-full bg-white py-1.5 ps-3 pe-3.5 text-[0.8125rem] font-medium text-black shadow-[0_2px_10px_rgba(0,0,0,0.14)] [animation-delay:700ms]">
+            {/* `data-portrait-badge` keeps the floating chat message from covering it; see whatsapp-button.tsx. */}
+            <p data-portrait-badge className="absolute start-3 bottom-3 flex animate-rise items-center gap-2.5 rounded-full bg-white py-1.5 ps-3 pe-3.5 text-[0.8125rem] font-medium text-black shadow-[0_2px_10px_rgba(0,0,0,0.14)] [animation-delay:700ms]">
               {/* Live signal: a steady dot with a ring that keeps expanding from it. */}
               <span className="relative flex size-2.5" aria-hidden>
                 <span className="absolute inset-0 animate-beacon rounded-full bg-[#22c06c]" />

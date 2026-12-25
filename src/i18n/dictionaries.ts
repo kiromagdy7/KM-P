@@ -79,6 +79,11 @@ const en = {
     allProjects: "All projects",
     allProjectsCount: "All {count} projects",
   },
+  // The messages that slide out of the floating WhatsApp button, in this order.
+  chat: {
+    messages: ["Got a project? Message me.", "Need a system for your shop?", "Need a website?", "Got a question? Just ask."],
+    close: "Close this message",
+  },
   hero: {
     kicker: "Full-stack .NET developer in Alexandria, Egypt",
     nameLines: ["Kirollos", "Magdy"],
@@ -347,6 +352,11 @@ const ar: Dictionary = {
     readCaseStudy: "اقرأ تفاصيل المشروع",
     allProjects: "كل المشاريع",
     allProjectsCount: "كل المشاريع ({count})",
+  },
+  // Written the way Kirollos would type it in a chat, so more spoken than the rest of the site.
+  chat: {
+    messages: ["عندك مشروع؟ كلّمني.", "محتاج برنامج لمحلك؟", "عايز موقع لشغلك؟", "عندك سؤال؟ ابعتهولي."],
+    close: "إغلاق الرسالة",
   },
   hero: {
     kicker: "مطوّر برمجيات Full-Stack في الإسكندرية، مصر",
